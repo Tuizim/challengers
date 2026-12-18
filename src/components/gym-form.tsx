@@ -38,7 +38,7 @@ export function GymForm({
           <>
             <Insignia key={category} category={category} size={96} animate />
             <p className="mt-3 text-lg font-semibold text-white">{insigniaName(category)}</p>
-            <p className="text-sm text-mist">É ela que os outros vão tentar conquistar.</p>
+            <p className="text-sm text-mist">{CATEGORIES[category].examples}</p>
           </>
         ) : (
           <>

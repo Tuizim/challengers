@@ -519,7 +519,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "attempt_status": "in_progress"|"awaiting_review"|"approved"|"rejected"|"abandoned"|"cancelled","battle_result": "win"|"loss"|"draw"|"cancelled","challenge_kind": "individual"|"battle","challenge_status": "draft"|"active"|"inactive","group_status": "setup"|"active"|"finished","gym_category": "forca"|"velocidade"|"resistencia"|"precisao"|"intelecto"|"estrategia"|"agilidade"|"criatividade"|"habilidade"|"coragem","proof_type": "photo"|"video"|"screenshot"|"in_person"
+            "attempt_status": "in_progress"|"awaiting_review"|"approved"|"rejected"|"abandoned"|"cancelled","battle_result": "win"|"loss"|"draw"|"cancelled","challenge_kind": "individual"|"battle","challenge_status": "draft"|"active"|"inactive","group_status": "setup"|"active"|"finished","gym_category": "forca"|"velocidade"|"resistencia"|"precisao"|"intelecto"|"estrategia"|"agilidade"|"criatividade"|"habilidade"|"coragem"|"culinaria"|"musica"|"danca"|"teatro"|"humor"|"fotografia"|"estilo"|"leitura"|"memoria"|"disciplina"|"equilibrio"|"futebol"|"natacao"|"natureza"|"sorte","proof_type": "photo"|"video"|"screenshot"|"in_person"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -639,7 +639,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "attempt_status": ["in_progress", "awaiting_review", "approved", "rejected", "abandoned", "cancelled"],"battle_result": ["win", "loss", "draw", "cancelled"],"challenge_kind": ["individual", "battle"],"challenge_status": ["draft", "active", "inactive"],"group_status": ["setup", "active", "finished"],"gym_category": ["forca", "velocidade", "resistencia", "precisao", "intelecto", "estrategia", "agilidade", "criatividade", "habilidade", "coragem"],"proof_type": ["photo", "video", "screenshot", "in_person"]
+            "attempt_status": ["in_progress", "awaiting_review", "approved", "rejected", "abandoned", "cancelled"],"battle_result": ["win", "loss", "draw", "cancelled"],"challenge_kind": ["individual", "battle"],"challenge_status": ["draft", "active", "inactive"],"group_status": ["setup", "active", "finished"],"gym_category": ["forca", "velocidade", "resistencia", "precisao", "intelecto", "estrategia", "agilidade", "criatividade", "habilidade", "coragem", "culinaria", "musica", "danca", "teatro", "humor", "fotografia", "estilo", "leitura", "memoria", "disciplina", "equilibrio", "futebol", "natacao", "natureza", "sorte"],"proof_type": ["photo", "video", "screenshot", "in_person"]
           }
         }
 } as const

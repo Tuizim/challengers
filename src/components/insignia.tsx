@@ -1,7 +1,13 @@
-import { Brain, Castle, Crosshair, Dumbbell, Flame, Gamepad2, Lock, Mountain, Palette, Wind, Zap, type LucideIcon } from "lucide-react";
+import {
+  BookOpen, Brain, CalendarCheck, Camera, Castle, ChefHat, Clover, Crosshair, Drama, Dumbbell, Flame, Footprints, Gamepad2,
+  Goal, Laugh, Leaf, Lock, Mountain, Music, Palette, Puzzle, Scale, Shirt, Waves, Wind, Zap, type LucideIcon,
+} from "lucide-react";
 import { CATEGORIES, insigniaName, type Category } from "@/lib/game";
 
-const ICONS: Record<string, LucideIcon> = { Dumbbell, Zap, Mountain, Crosshair, Brain, Castle, Wind, Palette, Gamepad2, Flame };
+const ICONS: Record<string, LucideIcon> = {
+  BookOpen, Brain, CalendarCheck, Camera, Castle, ChefHat, Clover, Crosshair, Drama, Dumbbell, Flame, Footprints, Gamepad2,
+  Goal, Laugh, Leaf, Mountain, Music, Palette, Puzzle, Scale, Shirt, Waves, Wind, Zap,
+};
 
 export function CategoryIcon({ category, className }: { category: Category; className?: string }) {
   const Icon = ICONS[CATEGORIES[category].icon];

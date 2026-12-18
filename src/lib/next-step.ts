@@ -1,3 +1,4 @@
+import { CATEGORY_KEYS } from "@/lib/game";
 import "server-only";
 import type { GroupData } from "@/lib/group-data";
 
@@ -17,12 +18,12 @@ const list = (names: string[]) =>
 export function setupStep(d: GroupData, readiness: Readiness[]): NextStep {
   const base = `/g/${d.group.id}`;
   const me = readiness.find((r) => r.user_id === d.user.id);
-  const freeCategories = 10 - d.gyms.length;
+  const freeCategories = CATEGORY_KEYS.length - d.gyms.length;
 
   if (!me?.has_gym) {
     return {
       title: "Primeiro passo: escolha a categoria do seu ginásio.",
-      body: `${freeCategories} de 10 categorias ainda estão livres. Quem escolhe primeiro, escolhe melhor.`,
+      body: `${freeCategories} de ${CATEGORY_KEYS.length} categorias ainda estão livres. Quem escolhe primeiro, escolhe melhor.`,
       cta: { href: `${base}/leader`, label: "Fundar meu ginásio" },
       tone: "accent",
     };
