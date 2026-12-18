@@ -71,7 +71,9 @@ O app roda em **Cloudflare Workers** (não Pages) pelo adaptador [OpenNext](http
 ### 1. Supabase
 
 1. Crie um projeto e aplique as migrations: `npx supabase login`, `npx supabase link` e `npx supabase db push`. Não rode `seed:demo` em produção.
-2. Em Authentication → Emails, configure um **SMTP próprio**: o envio padrão do Supabase é só para testes, e o cadastro depende do e-mail de confirmação.
+2. Em Authentication → Sign In / Providers → Email, desative **Confirm email**: o app vai ao ar sem SMTP, e o cadastro já entra direto.
+
+Sem SMTP não há recuperação de senha, por isso o link "Esqueci minha senha" está oculto no login. Para reativar, configure um SMTP em Authentication → Emails e devolva o link para `/forgot-password` em `src/app/(auth)/login/page.tsx`.
 
 ### 2. Cloudflare
 

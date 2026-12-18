@@ -23,7 +23,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         <SubmitButton pendingText="Entrando…">Entrar</SubmitButton>
       </ActionForm>
       <div className="mt-5 flex flex-col items-center gap-2 text-sm">
-        <Link href="/forgot-password" className="text-mist hover:text-white">Esqueci minha senha</Link>
+        {/* Sem SMTP em produção: o link para /forgot-password fica oculto (ver README, Deploy). */}
         <span className="text-mist">
           Novo por aqui?{" "}
           <Link href={`/signup${typeof next === "string" ? `?next=${encodeURIComponent(next)}` : ""}`} className="font-semibold text-gold">
