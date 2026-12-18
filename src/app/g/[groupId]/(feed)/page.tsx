@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { groupAdmin } from "@/app/actions";
 import { ActionForm, SubmitButton } from "@/components/action-form";
@@ -80,7 +80,7 @@ export default async function GroupFeed({ params, searchParams }: PageProps<"/g/
 
       {feed.nextBefore ? (
         <div className="mt-5 text-center">
-          <Link href={`/g/${groupId}?${new URLSearchParams({ antes: feed.nextBefore })}`} className="btn-secondary btn-sm" scroll={false}>
+          <Link href={`/g/${groupId}?${new URLSearchParams({ antes: feed.nextBefore })}`} className="btn-secondary btn-sm">
             Ver mais antigos
           </Link>
         </div>
@@ -156,7 +156,7 @@ function SetupSections({ d, readiness }: { d: GroupData; readiness: { user_id: s
                 <ActionForm action={groupAdmin}>
                   <input type="hidden" name="group" value={d.group.id} />
                   <input type="hidden" name="user" value={r.user_id} />
-                  <SubmitButton name="op" value="remove" className="btn-ghost -mr-2 text-sm" pendingText="…">Remover</SubmitButton>
+                  <SubmitButton name="op" value="remove" className="btn-ghost -mr-2 text-sm" pendingText={null}>Remover</SubmitButton>
                 </ActionForm>
               ) : null}
             </li>
@@ -171,8 +171,8 @@ function SetupSections({ d, readiness }: { d: GroupData; readiness: { user_id: s
             {d.group.invite_active ? <CopyInvite code={d.group.invite_code} /> : <p className="text-[15px] text-mist">O convite está desativado. Ninguém novo consegue entrar.</p>}
             <ActionForm action={groupAdmin} className="mt-2 flex justify-center gap-1">
               <input type="hidden" name="group" value={d.group.id} />
-              <SubmitButton name="op" value="regenerate" className="btn-ghost text-sm" pendingText="…">{d.group.invite_active ? "Trocar código" : "Gerar novo convite"}</SubmitButton>
-              {d.group.invite_active ? <SubmitButton name="op" value="revoke" className="btn-ghost text-sm" pendingText="…">Desativar convite</SubmitButton> : null}
+              <SubmitButton name="op" value="regenerate" className="btn-ghost text-sm" pendingText={null}>{d.group.invite_active ? "Trocar código" : "Gerar novo convite"}</SubmitButton>
+              {d.group.invite_active ? <SubmitButton name="op" value="revoke" className="btn-ghost text-sm" pendingText={null}>Desativar convite</SubmitButton> : null}
             </ActionForm>
           </div>
         </>

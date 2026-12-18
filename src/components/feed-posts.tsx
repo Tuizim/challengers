@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 import { Crown, Swords, Users } from "lucide-react";
 import { describe } from "@/components/feed";
 import { Insignia } from "@/components/insignia";

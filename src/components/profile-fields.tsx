@@ -11,7 +11,7 @@ export function ProfileFields({ name, avatar }: { name?: string; avatar?: string
       </Field>
       <fieldset>
         <legend className="label">Seu avatar</legend>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-4 gap-3 sm:grid-cols-5">
           {AVATARS.map((a) => (
             <label key={a.id} className="relative block cursor-pointer">
               <input type="radio" name="avatar" value={a.id} defaultChecked={a.id === avatar} required className="peer sr-only" />

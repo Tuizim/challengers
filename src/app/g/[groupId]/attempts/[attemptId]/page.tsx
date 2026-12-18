@@ -1,9 +1,10 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 import { notFound } from "next/navigation";
 import { EyeOff, ScrollText } from "lucide-react";
 import { abandonAttempt } from "@/app/actions";
 import { ActionForm, SubmitButton } from "@/components/action-form";
 import { Insignia } from "@/components/insignia";
+import { LoadingImage } from "@/components/loading-image";
 import { ProofUploader } from "@/components/proof-uploader";
 import { ReviewPanel } from "@/components/review-panel";
 import { Avatar, Chip, InfoRow, PageHeader } from "@/components/ui";
@@ -139,9 +140,8 @@ export default async function AttemptPage({ params, searchParams }: PageProps<"/
                 !p.url ? null : p.mime.startsWith("video") ? (
                   <video key={p.id} src={p.url} controls playsInline className="col-span-2 w-full rounded-xl bg-black" />
                 ) : (
-                  <a key={p.id} href={p.url} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-xl border border-line">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={p.url} alt="Comprovação enviada" className="aspect-square w-full object-cover" />
+                  <a key={p.id} href={p.url} target="_blank" rel="noreferrer" className="relative block aspect-square overflow-hidden rounded-xl border border-line">
+                    <LoadingImage src={p.url} alt="Comprovação enviada" className="aspect-square w-full object-cover" />
                   </a>
                 ),
               )}

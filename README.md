@@ -30,7 +30,7 @@ Os e-mails locais (recuperação de senha) chegam no Mailpit: http://127.0.0.1:5
 npm run db:reset && npm run test:rules
 ```
 
-Roda 78 verificações contra a API real com 4 usuários: sigilo dos desafios, sorteio, limite diário (inclusive dois inícios simultâneos), categorias exclusivas, comprovação, permissões de avaliação, concessão de insígnias, campeão e auditoria.
+Roda 87 verificações contra a API real com 4 usuários: sigilo dos desafios, sorteio, limite diário (inclusive dois inícios simultâneos), categorias exclusivas, comprovação, permissões de avaliação, concessão de insígnias, campeão e auditoria.
 
 ## Arquitetura
 

@@ -25,10 +25,15 @@ export const createClient = cache(async () => {
   );
 });
 
+/**
+ * Lê o usuário do token já assinado. getClaims confere a assinatura aqui mesmo (chave
+ * assimétrica) e só vai ao Supabase se o projeto ainda usar o segredo antigo, enquanto
+ * getUser vai sempre. Quem autoriza o acesso aos dados continua sendo o banco (RLS).
+ */
 export const getUser = cache(async () => {
   const supabase = await createClient();
-  const { data } = await supabase.auth.getUser();
-  return data.user;
+  const { data } = await supabase.auth.getClaims();
+  return data ? { id: data.claims.sub, email: data.claims.email } : null;
 });
 
 export async function requireUser() {

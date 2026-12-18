@@ -116,6 +116,37 @@ textarea.input {
   @apply mt-1 text-xs text-mist;
 }
 
+/* Esqueleto: a tela já abriu, o conteúdo está vindo */
+@utility skeleton {
+  animation: skeleton 1.4s ease-in-out infinite;
+  @apply rounded-lg bg-line;
+}
+@keyframes skeleton {
+  50% { opacity: 0.5; }
+}
+
+/* Link tocado cuja tela ainda não chegou (components/link.tsx) */
+a:has([data-link-pending]) {
+  opacity: 0.6;
+  transition: opacity 120ms ease-out;
+}
+body:has([data-link-pending])::after {
+  content: "";
+  position: fixed;
+  z-index: 50;
+  top: env(safe-area-inset-top);
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--color-gold);
+  transform-origin: left;
+  animation: link-progress 8s cubic-bezier(0.1, 0.8, 0.2, 1) both;
+}
+@keyframes link-progress {
+  from { transform: scaleX(0.08); }
+  to { transform: scaleX(0.95); }
+}
+
 dialog {
   overscroll-behavior: contain;
 }
@@ -145,5 +176,5 @@ dialog {
 .animate-badge-pop { animation: badge-pop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .animate-float-up { animation: float-up 0.25s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
-  .animate-badge-pop, .animate-float-up, .animate-heart-pop, .animate-like-bump { animation: none; }
+  .animate-badge-pop, .animate-float-up, .animate-heart-pop, .animate-like-bump, .skeleton, body:has([data-link-pending])::after { animation: none; }
 }

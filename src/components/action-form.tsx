@@ -3,6 +3,7 @@
 import { useActionState, useEffect, useRef, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import type { ActionState } from "@/app/actions";
+import { Spinner } from "@/components/ui";
 
 export function ActionForm({
   action,
@@ -50,7 +51,8 @@ export function SubmitButton({
 }: {
   children: ReactNode;
   className?: string;
-  pendingText?: string;
+  /** null = só o indicador, para botões estreitos. */
+  pendingText?: string | null;
   name?: string;
   value?: string;
   disabled?: boolean;
@@ -58,8 +60,8 @@ export function SubmitButton({
   const { pending, data } = useFormStatus();
   const mine = pending && (!name || data?.get(name) === value);
   return (
-    <button type="submit" className={className} disabled={pending || disabled} name={name} value={value}>
-      {mine ? pendingText : children}
+    <button type="submit" className={className} disabled={pending || disabled} aria-busy={mine || undefined} name={name} value={value}>
+      {mine ? <><Spinner />{pendingText ?? <span className="sr-only">Aguarde…</span>}</> : children}
     </button>
   );
 }

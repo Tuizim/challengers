@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 import { Chip, Empty, PageHeader } from "@/components/ui";
 import { ATTEMPT_STATUS, BATTLE_RESULT, fmtDateTime } from "@/lib/game";
 import { loadGroup } from "@/lib/group-data";

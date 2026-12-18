@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { X } from "lucide-react";
+import { LoadingImage } from "@/components/loading-image";
 import type { Media } from "@/lib/feed-data";
 
 /**
@@ -42,9 +43,8 @@ export function MediaGallery({ media, alt, onDoubleTap }: { media: Media[]; alt:
             {m.type === "video" ? (
               <video src={m.url} controls playsInline preload="metadata" className="h-full w-full object-cover" aria-label={alt} />
             ) : (
-              <button type="button" onClick={onTap} className="block h-full w-full cursor-zoom-in [-webkit-tap-highlight-color:transparent]" aria-label={`${alt}. Toque duas vezes para curtir`}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- URL assinada e temporária do Storage */}
-                <img src={m.url} alt={alt} loading="lazy" draggable={false} className="h-full w-full select-none object-cover" />
+              <button type="button" onClick={onTap} className="relative block h-full w-full cursor-zoom-in [-webkit-tap-highlight-color:transparent]" aria-label={`${alt}. Toque duas vezes para curtir`}>
+                <LoadingImage src={m.url} alt={alt} className="h-full w-full select-none object-cover" />
               </button>
             )}
           </div>

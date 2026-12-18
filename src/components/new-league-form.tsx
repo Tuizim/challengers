@@ -50,9 +50,9 @@ export function NewLeagueForm() {
       </ol>
 
       <details className="group mt-8 rounded-xl bg-surface px-4 shadow-[0_0_0_1px_oklch(1_0_0/0.08)] border border-transparent">
-        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between text-[15px] text-fog [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 text-[15px] text-fog [&::-webkit-details-marker]:hidden">
           Ajustes
-          <span className="text-sm text-mist group-open:hidden">Mínimo {min} pessoas · fuso automático</span>
+          <span className="text-right text-sm text-mist group-open:hidden">Mínimo {min} pessoas · fuso automático</span>
         </summary>
         <div className="space-y-5 pb-4 pt-1">
           <div className="flex items-center justify-between gap-3">

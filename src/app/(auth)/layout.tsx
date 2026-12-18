@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 import { Brand } from "@/components/ui";
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {

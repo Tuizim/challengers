@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 import { Insignia } from "@/components/insignia";
 import { Avatar, Empty, PageHeader } from "@/components/ui";
 import { CATEGORIES, fmtRelative } from "@/lib/game";

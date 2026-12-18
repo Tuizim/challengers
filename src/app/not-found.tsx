@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 export default function NotFound() {
   return (
     <main className="mx-auto max-w-md px-5 py-24 text-center">

@@ -2,6 +2,7 @@
  * Teste de integração das regras de negócio contra o Supabase local.
  * Uso: npm run db:reset && npm run test:rules
  */
+import { AVATARS } from "../src/lib/avatars";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ANON, SERVICE, URL } from "./local-supabase";
 import { execSync } from "node:child_process";
@@ -76,7 +77,10 @@ async function main() {
     await expectError(A.rpc("update_profile", { p_display_name: "Arthur", p_avatar: bad }), "avatares disponíveis", `avatar ${JSON.stringify(bad)} é recusado`);
   }
   await expectError(A.rpc("update_profile", { p_display_name: " ", p_avatar: "mago" }), "nome", "nome vazio é recusado");
-  await must(A.rpc("update_profile", { p_display_name: "Arthur", p_avatar: "mago" }), "avatar da lista é aceito");
+  for (const { id } of AVATARS.filter((a) => a.id !== "mago")) {
+    await must(A.rpc("update_profile", { p_display_name: "Arthur", p_avatar: id }), `avatar ${id} é aceito`);
+  }
+  await must(A.rpc("update_profile", { p_display_name: "Arthur", p_avatar: "mago" }), "avatar mago é aceito");
   await A.from("profiles").update({ avatar: "raposa" }).eq("id", A.id);
   const { data: kept } = await A.from("profiles").select("avatar").eq("id", A.id).single();
   ok(kept?.avatar === "mago", "escrita direta na tabela não altera o avatar");

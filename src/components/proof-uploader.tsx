@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Camera, FileVideo, ImageIcon, Trash2, Upload } from "lucide-react";
 import { submitProof } from "@/app/actions";
 import { FormMessage } from "@/components/action-form";
+import { Spinner } from "@/components/ui";
 import { createClient } from "@/lib/supabase/client";
 import { PROOF_TYPES, type ProofType } from "@/lib/game";
 
@@ -87,7 +88,7 @@ export function ProofUploader({ groupId, attemptId, proofType }: { groupId: stri
         <textarea className="input" value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} placeholder="Conte como foi, onde e quando realizou…" />
       </label>
       <button type="button" onClick={send} disabled={!!busy} className="btn-primary w-full">
-        <Upload className="h-4 w-4" /> {busy ?? (needsFile ? "Enviar comprovação" : "Informar que concluí")}
+        {busy ? <Spinner /> : <Upload className="h-4 w-4" />} {busy ?? (needsFile ? "Enviar comprovação" : "Informar que concluí")}
       </button>
       <FormMessage state={state} />
     </div>

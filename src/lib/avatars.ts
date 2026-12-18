@@ -1,4 +1,4 @@
-/** Únicos avatares aceitos. A mesma lista é imposta no banco (migration profile_avatars). */
+/** Únicos avatares aceitos. A mesma lista é imposta no banco (migration more_avatars). */
 export const AVATARS = [
   { id: "arqueira", label: "Arqueira com lobo" },
   { id: "mago", label: "Mago" },
@@ -6,6 +6,10 @@ export const AVATARS = [
   { id: "mecanica", label: "Mecânica com chave inglesa" },
   { id: "guerreiro", label: "Guerreiro" },
   { id: "raposa", label: "Raposa" },
+  { id: "lutador", label: "Lutador com cicatriz" },
+  { id: "capitao", label: "Capitão de braços cruzados" },
+  { id: "campea", label: "Campeã de tranças douradas" },
+  { id: "treinadora", label: "Treinadora" },
 ] as const;
 
 export type AvatarId = (typeof AVATARS)[number]["id"];

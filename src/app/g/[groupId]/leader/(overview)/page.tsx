@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/components/link";
 import { ChevronRight, Plus } from "lucide-react";
 import { challengeAdmin } from "@/app/actions";
 import { ActionForm, SubmitButton } from "@/components/action-form";
@@ -176,7 +176,7 @@ function ChallengeList({ kind, items, usedIds, groupId }: { kind: "individual" |
                 <ActionForm action={challengeAdmin}>
                   <input type="hidden" name="group" value={groupId} />
                   <input type="hidden" name="id" value={c.id} />
-                  <SubmitButton name="op" value={paused ? "active" : "inactive"} className="btn-ghost text-sm" pendingText="…">
+                  <SubmitButton name="op" value={paused ? "active" : "inactive"} className="btn-ghost text-sm" pendingText={null}>
                     {paused ? "Ativar" : "Pausar"}
                   </SubmitButton>
                 </ActionForm>

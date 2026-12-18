@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/link";
 import { useRef } from "react";
 import { Check, ChevronsUpDown, Plus } from "lucide-react";
 import { GROUP_STATUS, type GroupStatus } from "@/lib/game";

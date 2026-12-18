@@ -1,8 +1,13 @@
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/components/link";
 import type { ReactNode } from "react";
 import { avatarSrc, isAvatar } from "@/lib/avatars";
 import type { Tone } from "@/lib/game";
+
+/** Indicador de espera; herda a cor do texto. */
+export function Spinner() {
+  return <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent motion-reduce:animate-pulse" aria-hidden />;
+}
 
 const TONES: Record<Tone, string> = {
   muted: "bg-surface-2 text-mist",
@@ -27,7 +32,7 @@ const AVATAR_HUES = [12, 32, 145, 175, 200, 225, 265, 300, 330];
 export function Avatar({ name, id, avatar, size = 40, ring }: { name: string; id: string; avatar: string | null | undefined; size?: number; ring?: boolean }) {
   const ringClass = ring ? "ring-2 ring-gold ring-offset-2 ring-offset-ink" : "";
   if (isAvatar(avatar)) {
-    return <Image src={avatarSrc(avatar)} alt="" width={size} height={size} unoptimized className={`shrink-0 select-none rounded-full object-cover ${ringClass}`} style={{ width: size, height: size }} />;
+    return <Image src={avatarSrc(avatar)} alt="" width={size} height={size} unoptimized className={`shrink-0 select-none rounded-full bg-surface-2 object-cover ${ringClass}`} style={{ width: size, height: size }} />;
   }
   let h = 0;
   for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
@@ -46,17 +51,17 @@ export function Avatar({ name, id, avatar, size = 40, ring }: { name: string; id
 
 export function PageHeader({ title, back, subtitle, action }: { title: string; back?: string; subtitle?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-4 flex items-start gap-2">
+    <div className="mb-4 flex flex-wrap items-start gap-2">
       {back ? (
         <Link href={back} className="-ml-2 mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full text-mist hover:bg-surface-2 hover:text-white" aria-label="Voltar">
           <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.75"><path d="m15 18-6-6 6-6" /></svg>
         </Link>
       ) : null}
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-48">
         <h1 className="text-[28px] font-bold leading-tight text-white">{title}</h1>
         {subtitle ? <div className="mt-0.5 text-sm text-mist">{subtitle}</div> : null}
       </div>
-      {action}
+      {action ? <div className="ml-auto shrink-0">{action}</div> : null}
     </div>
   );
 }
