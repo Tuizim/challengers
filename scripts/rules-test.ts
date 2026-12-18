@@ -70,6 +70,17 @@ async function main() {
   const C = await user("Caio");
   const D = await user("Duda");
 
+  const { data: fresh } = await A.from("profiles").select("avatar").eq("id", A.id).single();
+  ok(fresh && fresh.avatar === null, "conta nova começa sem avatar (primeiro acesso pendente)");
+  for (const bad of ["https://evil.test/x.png", "../../segredo", "<script>", "🐉", "Mago", "", null]) {
+    await expectError(A.rpc("update_profile", { p_display_name: "Arthur", p_avatar: bad }), "avatares disponíveis", `avatar ${JSON.stringify(bad)} é recusado`);
+  }
+  await expectError(A.rpc("update_profile", { p_display_name: " ", p_avatar: "mago" }), "nome", "nome vazio é recusado");
+  await must(A.rpc("update_profile", { p_display_name: "Arthur", p_avatar: "mago" }), "avatar da lista é aceito");
+  await A.from("profiles").update({ avatar: "raposa" }).eq("id", A.id);
+  const { data: kept } = await A.from("profiles").select("avatar").eq("id", A.id).single();
+  ok(kept?.avatar === "mago", "escrita direta na tabela não altera o avatar");
+
   const groupId = await must(A.rpc("create_group", {
     p_name: "Liga dos Amigos", p_description: "teste", p_emblem: "🏆", p_timezone: "America/Sao_Paulo", p_min_participants: 3,
   }), "A cria o grupo");

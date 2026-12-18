@@ -3,7 +3,7 @@ import { ArrowRight, Swords } from "lucide-react";
 import { Avatar } from "@/components/ui";
 import { fmtRelative } from "@/lib/game";
 
-type Person = { id: string; name: string };
+type Person = { id: string; name: string; avatar: string | null | undefined };
 
 /** Alguém desafiou o seu ginásio para uma batalha: confronto em destaque. */
 export function IncomingBattle({
@@ -55,7 +55,7 @@ export function IncomingBattle({
 function Fighter({ person, label }: { person: Person; label: string }) {
   return (
     <div className="flex w-20 flex-col items-center gap-2">
-      <Avatar name={person.name} id={person.id} size={60} />
+      <Avatar avatar={person.avatar} name={person.name} id={person.id} size={60} />
       <span className="max-w-full truncate text-sm font-medium text-white">{label}</span>
     </div>
   );
@@ -65,7 +65,7 @@ function Fighter({ person, label }: { person: Person; label: string }) {
 export function IncomingProof({ href, challenger, challengeName, submittedAt }: { href: string; challenger: Person; challengeName: string; submittedAt: string }) {
   return (
     <Link href={href} className="card-accent animate-float-up flex items-center gap-3">
-      <Avatar name={challenger.name} id={challenger.id} size={44} />
+      <Avatar avatar={challenger.avatar} name={challenger.name} id={challenger.id} size={44} />
       <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-semibold text-white">{challenger.name.split(" ")[0]} mandou a comprovação</span>
         <span className="block truncate text-sm text-mist">“{challengeName}” · {fmtRelative(submittedAt)}</span>

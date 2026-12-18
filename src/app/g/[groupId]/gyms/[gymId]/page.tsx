@@ -46,7 +46,7 @@ export default async function GymPage({ params }: PageProps<"/g/[groupId]/gyms/[
         <p className="mt-0.5 text-sm text-mist"><span style={{ color: cat.color }}>{cat.label}</span> · vale a {insigniaName(gym.category)}</p>
         {gym.description ? <p className="mt-3 max-w-sm text-[15px] text-fog text-pretty">{gym.description}</p> : null}
         <Link href={`/g/${groupId}/players/${gym.leader_id}`} className="mt-4 inline-flex items-center gap-2 rounded-full bg-surface py-1 pe-3.5 ps-1 text-sm text-fog shadow-[0_0_0_1px_oklch(1_0_0/0.08)] hover:bg-surface-2">
-          <Avatar name={leader?.display_name ?? "?"} id={gym.leader_id} size={26} /> Líder: {leader?.display_name}
+          <Avatar avatar={leader?.avatar} name={leader?.display_name ?? "?"} id={gym.leader_id} size={26} /> Líder: {leader?.display_name}
         </Link>
       </section>
 

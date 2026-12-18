@@ -15,7 +15,7 @@ export function Feed({ d, events }: { d: GroupData; events: Ev[] }) {
         const highlight = e.type === "badge_earned" || e.type === "champion";
         return (
           <li key={e.id} className="flex gap-3">
-            {who ? <Avatar name={who.display_name} id={whoId} size={28} /> : <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-mist/50 mx-[11px]" aria-hidden />}
+            {who ? <Avatar avatar={who.avatar} name={who.display_name} id={whoId} size={28} /> : <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-mist/50 mx-[11px]" aria-hidden />}
             <div className="min-w-0">
               <p className={`text-sm leading-snug ${highlight ? "text-white" : "text-fog"}`}>{describe(d, e, whoId === d.user.id)}</p>
               <p className="text-xs text-mist">{fmtRelative(e.created_at)}</p>

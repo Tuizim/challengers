@@ -1,10 +1,12 @@
 import { AppHeader } from "@/components/app-header";
 import { NewLeagueForm } from "@/components/new-league-form";
 import { BackLink } from "@/components/ui";
+import { requireProfile } from "@/lib/supabase/server";
 
 export const metadata = { title: "Nova liga" };
 
-export default function NewGroupPage() {
+export default async function NewGroupPage() {
+  await requireProfile("/groups/new");
   return (
     <>
       <AppHeader />

@@ -3,6 +3,8 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { isAvatar } from "@/lib/avatars";
+import { safeNext } from "@/lib/safe-next";
 import { createClient } from "@/lib/supabase/server";
 import type { Category, ChallengeKind, ChallengeStatus, ProofType } from "@/lib/game";
 
@@ -29,10 +31,6 @@ async function origin() {
   return h.get("origin") ?? `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
 }
 
-function safeNext(next: string) {
-  return next.startsWith("/") && !next.startsWith("//") ? next : "/";
-}
-
 // ---------------------------------------------------------------- Autenticação
 export async function signIn(_: ActionState, fd: FormData): Promise<ActionState> {
   const supabase = await createClient();
@@ -42,8 +40,6 @@ export async function signIn(_: ActionState, fd: FormData): Promise<ActionState>
 }
 
 export async function signUp(_: ActionState, fd: FormData): Promise<ActionState> {
-  const name = str(fd, "name");
-  if (name.length < 2) return { error: "Informe seu nome (mínimo 2 caracteres)." };
   if (str(fd, "password") !== str(fd, "confirm")) return { error: "As senhas não conferem." };
   const supabase = await createClient();
   const next = safeNext(str(fd, "next") || "/");
@@ -51,7 +47,6 @@ export async function signUp(_: ActionState, fd: FormData): Promise<ActionState>
     email: str(fd, "email"),
     password: str(fd, "password"),
     options: {
-      data: { display_name: name },
       emailRedirectTo: `${await origin()}/auth/callback?next=${encodeURIComponent(next)}`,
     },
   });
@@ -83,12 +78,25 @@ export async function signOut() {
   redirect("/login");
 }
 
-export async function updateProfile(_: ActionState, fd: FormData): Promise<ActionState> {
+async function saveProfile(fd: FormData): Promise<ActionState> {
+  const name = str(fd, "name");
+  const avatar = str(fd, "avatar");
+  if (name.length < 2) return { error: "Informe seu nome (mínimo 2 caracteres)." };
+  if (!isAvatar(avatar)) return { error: "Escolha um dos avatares disponíveis." };
   const supabase = await createClient();
-  const { error } = await supabase.rpc("update_profile", { p_display_name: str(fd, "name"), p_avatar: str(fd, "avatar") });
+  const { error } = await supabase.rpc("update_profile", { p_display_name: name, p_avatar: avatar });
   if (error) return fail(error)!;
   revalidatePath("/", "layout");
-  return { ok: "Perfil atualizado." };
+}
+
+export async function updateProfile(_: ActionState, fd: FormData): Promise<ActionState> {
+  return (await saveProfile(fd)) ?? { ok: "Perfil atualizado." };
+}
+
+export async function completeProfile(_: ActionState, fd: FormData): Promise<ActionState> {
+  const failed = await saveProfile(fd);
+  if (failed) return failed;
+  redirect(safeNext(str(fd, "next")));
 }
 
 // ---------------------------------------------------------------- Grupos

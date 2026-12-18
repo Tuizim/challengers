@@ -33,10 +33,10 @@ const ch = (gym: string, kind: "individual" | "battle", name: string, descriptio
 });
 
 async function main() {
-  const arthur = await user("Arthur", "🐉");
-  const bia = await user("Bia", "🦊");
-  const caio = await user("Caio", "🦉");
-  const duda = await user("Duda", "🐯");
+  const arthur = await user("Arthur", "guerreiro");
+  const bia = await user("Bia", "raposa");
+  const caio = await user("Caio", "mago");
+  const duda = await user("Duda", "arqueira");
 
   const group = await check(arthur.rpc("create_group", { p_name: "Liga dos Amigos", p_description: "Quem será o primeiro a juntar todas as insígnias?", p_emblem: "⚔️" }));
   const { invite_code } = await check(arthur.from("groups").select("invite_code").eq("id", group).single());

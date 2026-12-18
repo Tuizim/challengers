@@ -53,7 +53,7 @@ export default async function LeaderPage({ params }: PageProps<"/g/[groupId]/lea
   const individuals = (challenges ?? []).filter((c) => c.kind === "individual");
   const battleList = (challenges ?? []).filter((c) => c.kind === "battle");
   const cat = CATEGORIES[gym.category];
-  const me = { id: d.user.id, name: d.people.get(d.user.id)?.display_name ?? "Você" };
+  const me = { id: d.user.id, name: d.people.get(d.user.id)?.display_name ?? "Você", avatar: d.people.get(d.user.id)?.avatar };
 
   const activeInd = individuals.filter((c) => c.status === "active").length;
   const activeBat = battleList.filter((c) => c.status === "active").length;
@@ -80,7 +80,7 @@ export default async function LeaderPage({ params }: PageProps<"/g/[groupId]/lea
             <IncomingBattle
               key={a.id}
               href={`/g/${groupId}/attempts/${a.id}`}
-              challenger={{ id: a.challenger_id, name: d.people.get(a.challenger_id)?.display_name ?? "Alguém" }}
+              challenger={{ id: a.challenger_id, name: d.people.get(a.challenger_id)?.display_name ?? "Alguém", avatar: d.people.get(a.challenger_id)?.avatar }}
               me={me}
               battleName={a.challenge?.name ?? "Batalha"}
               victory={a.challenge?.victory_criteria}
@@ -92,7 +92,7 @@ export default async function LeaderPage({ params }: PageProps<"/g/[groupId]/lea
             <IncomingProof
               key={a.id}
               href={`/g/${groupId}/attempts/${a.id}`}
-              challenger={{ id: a.challenger_id, name: d.people.get(a.challenger_id)?.display_name ?? "Alguém" }}
+              challenger={{ id: a.challenger_id, name: d.people.get(a.challenger_id)?.display_name ?? "Alguém", avatar: d.people.get(a.challenger_id)?.avatar }}
               challengeName={a.challenge?.name ?? "Desafio"}
               submittedAt={a.submitted_at ?? a.started_at}
             />

@@ -4,13 +4,13 @@ import { joinGroup } from "@/app/actions";
 import { ActionForm, SubmitButton } from "@/components/action-form";
 import { AppHeader } from "@/components/app-header";
 import { Empty } from "@/components/ui";
-import { createClient, requireUser } from "@/lib/supabase/server";
+import { createClient, requireProfile } from "@/lib/supabase/server";
 
 export const metadata = { title: "Convite" };
 
 export default async function JoinPage({ params }: PageProps<"/join/[code]">) {
   const { code } = await params;
-  await requireUser();
+  await requireProfile(`/join/${encodeURIComponent(code)}`);
   const supabase = await createClient();
   const { data } = await supabase.rpc("group_by_invite", { p_code: code });
   const g = data?.[0];

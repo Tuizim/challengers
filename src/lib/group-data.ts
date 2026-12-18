@@ -1,12 +1,12 @@
 import "server-only";
 import { cache } from "react";
 import { notFound } from "next/navigation";
-import { createClient, requireUser } from "@/lib/supabase/server";
+import { createClient, requireProfile } from "@/lib/supabase/server";
 import { OPEN_STATUSES } from "@/lib/game";
 
 /** Dados base do grupo, carregados uma vez por requisição. */
 export const loadGroup = cache(async (groupId: string) => {
-  const user = await requireUser();
+  const { user } = await requireProfile(`/g/${encodeURIComponent(groupId)}`);
   const supabase = await createClient();
   const [{ data: group }, { data: members }, { data: gyms }, { data: badges }, { data: daily }, { data: myOpen }] = await Promise.all([
     supabase.from("groups").select("*").eq("id", groupId).maybeSingle(),

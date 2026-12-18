@@ -13,9 +13,6 @@ export default async function SignupPage({ searchParams }: PageProps<"/signup">)
       <p className="mb-5 text-[15px] text-mist">Leva menos de um minuto.</p>
       <ActionForm action={signUp} className="space-y-4">
         <input type="hidden" name="next" value={typeof next === "string" ? next : ""} />
-        <Field label="Seu nome" hint="É assim que os amigos vão te ver.">
-          <input className="input" name="name" autoComplete="nickname" maxLength={40} required />
-        </Field>
         <Field label="E-mail">
           <input className="input" type="email" name="email" autoComplete="email" inputMode="email" required />
         </Field>

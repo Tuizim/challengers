@@ -6,7 +6,7 @@ Plataforma mobile-first de desafios entre amigos: cada participante é **Líder 
 
 - **Next.js 16** (App Router, Server Components, Server Actions, `proxy.ts`) + **Tailwind CSS 4**
 - **Cloudflare Workers** via OpenNext
-- **Supabase**: Auth (e-mail/senha com confirmação), Postgres (RLS + funções RPC), Storage (comprovações)
+- **Supabase**: Auth (e-mail/senha), Postgres (RLS + funções RPC), Storage (comprovações)
 
 ## Rodando localmente
 
@@ -22,7 +22,7 @@ npm run dev                     # http://localhost:3000
 ```
 
 Contas de demonstração: `arthur@demo.local`, `bia@demo.local`, `caio@demo.local`, `duda@demo.local`, senha `challengers`.
-Os e-mails locais (confirmação de cadastro, recuperação de senha) chegam no Mailpit: http://127.0.0.1:54324.
+Os e-mails locais (recuperação de senha) chegam no Mailpit: http://127.0.0.1:54324.
 
 ### Testes das regras de negócio
 
@@ -30,7 +30,7 @@ Os e-mails locais (confirmação de cadastro, recuperação de senha) chegam no 
 npm run db:reset && npm run test:rules
 ```
 
-Roda 67 verificações contra a API real com 4 usuários: sigilo dos desafios, sorteio, limite diário (inclusive dois inícios simultâneos), categorias exclusivas, comprovação, permissões de avaliação, concessão de insígnias, campeão e auditoria.
+Roda 78 verificações contra a API real com 4 usuários: sigilo dos desafios, sorteio, limite diário (inclusive dois inícios simultâneos), categorias exclusivas, comprovação, permissões de avaliação, concessão de insígnias, campeão e auditoria.
 
 ## Arquitetura
 
@@ -62,7 +62,8 @@ Após mudar o schema: `npm run db:types` para regenerar `src/lib/database.types.
 - **Prazo**: após vencer, a comprovação é recusada; a tentativa pode ser encerrada e não bloqueia uma nova em outro dia.
 - **Sorteio** prioriza desafios que o jogador ainda não recebeu.
 - **Ao surgir o campeão**, tentativas abertas são canceladas ("Competição encerrada").
-- **Avatares e emblemas** são emojis (personalização avançada está fora do MVP).
+- **Avatares**: no primeiro acesso (`/welcome`) o jogador define nome e avatar, só entre as imagens de `public/avatars`. A lista fica em `src/lib/avatars.ts` e é imposta no banco; para incluir um avatar, altere os dois (com nova migration).
+- **Emblemas** são emojis (personalização avançada está fora do MVP).
 
 ## Deploy (Cloudflare Workers + Supabase)
 
@@ -70,7 +71,7 @@ O app roda em **Cloudflare Workers** (não Pages) pelo adaptador [OpenNext](http
 
 ### 1. Supabase
 
-1. Crie um projeto e aplique as migrations: `npx supabase login`, `npx supabase link` e `npx supabase db push`. Não rode `seed:demo` em produção.
+1. Crie um projeto e aplique as migrations: `npx supabase login`, `npx supabase link` e `npx supabase db push --remote` (sem `--remote`, a CLI aplica no banco local). Não rode `seed:demo` em produção.
 2. Em Authentication → Sign In / Providers → Email, desative **Confirm email**: o app vai ao ar sem SMTP, e o cadastro já entra direto.
 
 Sem SMTP não há recuperação de senha, por isso o link "Esqueci minha senha" está oculto no login. Para reativar, configure um SMTP em Authentication → Emails e devolva o link para `/forgot-password` em `src/app/(auth)/login/page.tsx`.

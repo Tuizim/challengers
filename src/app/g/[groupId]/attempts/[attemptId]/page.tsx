@@ -116,7 +116,7 @@ export default async function AttemptPage({ params, searchParams }: PageProps<"/
           <p className="flex items-center gap-2 text-sm text-mist"><EyeOff className="h-4 w-4" /> O conteúdo deste desafio individual é visível apenas para o desafiante e o líder.</p>
         )}
         <dl className="mt-3 border-t border-white/[0.06] pt-1">
-          {!isChallenger ? <InfoRow label="Desafiante"><span className="inline-flex items-center gap-1.5"><Avatar name={challenger?.display_name ?? "?"} id={a.challenger_id} size={20} /> {challenger?.display_name}</span></InfoRow> : null}
+          {!isChallenger ? <InfoRow label="Desafiante"><span className="inline-flex items-center gap-1.5"><Avatar avatar={challenger?.avatar} name={challenger?.display_name ?? "?"} id={a.challenger_id} size={20} /> {challenger?.display_name}</span></InfoRow> : null}
           {!isLeader ? <InfoRow label="Líder">{leader?.display_name}</InfoRow> : null}
           <InfoRow label="Início">{fmtDateTime(a.started_at, tz)}</InfoRow>
           {a.submitted_at ? <InfoRow label="Envio da comprovação">{fmtDateTime(a.submitted_at, tz)}</InfoRow> : null}

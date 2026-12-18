@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { avatarSrc, isAvatar } from "@/lib/avatars";
 import type { Tone } from "@/lib/game";
 
 const TONES: Record<Tone, string> = {
@@ -21,15 +23,19 @@ export function Chip({ tone = "muted", children }: { tone?: Tone; children: Reac
 
 const AVATAR_HUES = [12, 32, 145, 175, 200, 225, 265, 300, 330];
 
-/** Avatar por iniciais, com cor estável derivada do id do participante. */
-export function Avatar({ name, id, size = 40, ring }: { name: string; id: string; size?: number; ring?: boolean }) {
+/** Avatar escolhido pelo jogador; sem um id da lista, mostra as iniciais com cor estável. */
+export function Avatar({ name, id, avatar, size = 40, ring }: { name: string; id: string; avatar: string | null | undefined; size?: number; ring?: boolean }) {
+  const ringClass = ring ? "ring-2 ring-gold ring-offset-2 ring-offset-ink" : "";
+  if (isAvatar(avatar)) {
+    return <Image src={avatarSrc(avatar)} alt="" width={size} height={size} unoptimized className={`shrink-0 select-none rounded-full object-cover ${ringClass}`} style={{ width: size, height: size }} />;
+  }
   let h = 0;
   for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   const hue = AVATAR_HUES[h % AVATAR_HUES.length];
   const initials = name.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase() ?? "").join("") || "?";
   return (
     <span
-      className={`inline-grid shrink-0 select-none place-items-center rounded-full font-semibold ${ring ? "ring-2 ring-gold ring-offset-2 ring-offset-ink" : ""}`}
+      className={`inline-grid shrink-0 select-none place-items-center rounded-full font-semibold ${ringClass}`}
       style={{ width: size, height: size, fontSize: Math.round(size * 0.38), background: `oklch(0.38 0.09 ${hue})`, color: `oklch(0.93 0.06 ${hue})` }}
       aria-hidden
     >

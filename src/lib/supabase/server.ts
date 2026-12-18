@@ -36,3 +36,19 @@ export async function requireUser() {
   if (!user) redirect("/login");
   return user;
 }
+
+export const getProfile = cache(async () => {
+  const user = await requireUser();
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("profiles").select("*").eq("id", user.id).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data;
+});
+
+/** Usuário com nome e avatar definidos; quem não tem vai para o primeiro acesso e volta para `next`. */
+export async function requireProfile(next = "/") {
+  const user = await requireUser();
+  const profile = await getProfile();
+  if (!profile?.avatar) redirect(`/welcome?next=${encodeURIComponent(next)}`);
+  return { user, profile };
+}

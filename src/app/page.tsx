@@ -5,10 +5,10 @@ import { ActionForm, SubmitButton } from "@/components/action-form";
 import { AppHeader } from "@/components/app-header";
 import { Chip, Empty } from "@/components/ui";
 import { GROUP_STATUS } from "@/lib/game";
-import { createClient, requireUser } from "@/lib/supabase/server";
+import { createClient, requireProfile } from "@/lib/supabase/server";
 
 export default async function HomePage() {
-  const user = await requireUser();
+  const { user } = await requireProfile();
   const supabase = await createClient();
   const { data: memberships } = await supabase
     .from("group_members")

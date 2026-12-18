@@ -329,14 +329,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar": string,"created_at": string,"display_name": string,"id": string
+                    "avatar": string | null,"created_at": string,"display_name": string,"id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar"?: string,"created_at"?: string,"display_name": string,"id": string
+                    "avatar"?: string | null,"created_at"?: string,"display_name": string,"id": string
                   }
                   Update: {
-                    "avatar"?: string,"created_at"?: string,"display_name"?: string,"id"?: string
+                    "avatar"?: string | null,"created_at"?: string,"display_name"?: string,"id"?: string
                   }
                   Relationships: [
                     
@@ -447,7 +447,7 @@ isOneToOne: false
                            },
 "group_ranking":
 { Args: { "p_group": string }; Returns: {
-              "avatar": string,"badges": number,"display_name": string,"gym_category": Database["public"]['Enums']["gym_category"],"gym_emblem": string,"gym_id": string,"gym_name": string,"is_champion": boolean,"last_badge_at": string,"last_badge_seq": number,"total": number,"user_id": string
+              "avatar": string | null,"badges": number,"display_name": string,"gym_category": Database["public"]['Enums']["gym_category"],"gym_emblem": string,"gym_id": string,"gym_name": string,"is_champion": boolean,"last_badge_at": string,"last_badge_seq": number,"total": number,"user_id": string
             }[]
                            },
 "group_today":

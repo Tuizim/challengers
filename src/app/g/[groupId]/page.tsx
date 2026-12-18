@@ -40,8 +40,8 @@ export default async function GroupFeed({ params, searchParams }: PageProps<"/g/
             <IncomingBattle
               key={a.id}
               href={`/g/${groupId}/attempts/${a.id}`}
-              challenger={{ id: a.challenger_id, name: d.people.get(a.challenger_id)?.display_name ?? "Alguém" }}
-              me={{ id: d.user.id, name: d.people.get(d.user.id)?.display_name ?? "Você" }}
+              challenger={{ id: a.challenger_id, name: d.people.get(a.challenger_id)?.display_name ?? "Alguém", avatar: d.people.get(a.challenger_id)?.avatar }}
+              me={{ id: d.user.id, name: d.people.get(d.user.id)?.display_name ?? "Você", avatar: d.people.get(d.user.id)?.avatar }}
               battleName={a.challenge?.name ?? "Batalha"}
               victory={a.challenge?.victory_criteria}
               startedAt={a.started_at}
@@ -143,7 +143,7 @@ function SetupSections({ d, readiness }: { d: GroupData; readiness: { user_id: s
           const missing = !r.has_gym ? "Escolhendo a categoria" : !r.active_individual ? "Falta um desafio secreto" : !r.active_battles ? "Falta uma batalha" : null;
           return (
             <li key={r.user_id} className="flex items-center gap-3 py-2.5">
-              <Avatar name={r.display_name} id={r.user_id} size={34} />
+              <Avatar avatar={d.people.get(r.user_id)?.avatar} name={r.display_name} id={r.user_id} size={34} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[15px] text-fog">{r.user_id === d.user.id ? "Você" : r.display_name}</p>
                 <p className="truncate text-xs text-mist">

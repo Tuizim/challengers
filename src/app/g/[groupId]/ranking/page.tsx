@@ -39,7 +39,7 @@ export default async function RankingPage({ params }: PageProps<"/g/[groupId]/ra
             <li key={r.user_id}>
               <Link href={`/g/${groupId}/players/${r.user_id}`} className="flex items-center gap-3 py-3">
                 <span className={`w-5 text-center text-sm tabular-nums ${i === 0 && r.badges > 0 ? "font-semibold text-gold" : "text-mist"}`}>{i + 1}</span>
-                <Avatar name={r.display_name} id={r.user_id} size={36} ring={r.is_champion} />
+                <Avatar avatar={r.avatar} name={r.display_name} id={r.user_id} size={36} ring={r.is_champion} />
                 <div className="min-w-0 flex-1">
                   <p className={`truncate text-[15px] ${r.user_id === d.user.id ? "font-semibold text-white" : "text-fog"}`}>
                     {r.user_id === d.user.id ? "Você" : r.display_name}

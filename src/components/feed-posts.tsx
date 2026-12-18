@@ -12,7 +12,7 @@ type Post = Extract<FeedItem, { kind: "proof" | "battle" }>;
 
 export function FeedPosts({ d, items }: { d: GroupData; items: FeedItem[] }) {
   const people = Object.fromEntries([...d.people].map(([id, p]) => [id, p.display_name]));
-  const me = { id: d.user.id, name: d.people.get(d.user.id)?.display_name ?? "Você" };
+  const me = { id: d.user.id, name: d.people.get(d.user.id)?.display_name ?? "Você", avatar: d.people.get(d.user.id)?.avatar };
   return (
     <div className="-mx-4 first:-mt-3">
       {items.map((item) => {
@@ -33,7 +33,7 @@ export function FeedPosts({ d, items }: { d: GroupData; items: FeedItem[] }) {
 const nameOf = (d: GroupData, id: string) => (id === d.user.id ? "Você" : (d.people.get(id)?.display_name ?? "Alguém"));
 const first = (d: GroupData, id: string) => nameOf(d, id).split(" ")[0];
 
-function PostCard({ d, item, people, me }: { d: GroupData; item: Post; people: Record<string, string>; me: { id: string; name: string } }) {
+function PostCard({ d, item, people, me }: { d: GroupData; item: Post; people: Record<string, string>; me: { id: string; name: string; avatar?: string | null } }) {
   const a = item.attempt;
   const gym = d.gymById.get(a.gym_id);
   if (!gym) return null;
@@ -67,7 +67,7 @@ function PostCard({ d, item, people, me }: { d: GroupData; item: Post; people: R
       <header className="flex items-center gap-3 px-4 py-2.5">
         <Link href={`/g/${d.group.id}/players/${author.id}`} className={`flex shrink-0 rounded-full p-[2px] ${won ? "bg-gradient-to-tr from-gold to-ember" : ""}`} aria-label={`Perfil de ${author.name}`}>
           <span className="block rounded-full bg-ink p-[2px]">
-            <Avatar name={author.name} id={author.id} size={34} />
+            <Avatar avatar={d.people.get(author.id)?.avatar} name={author.name} id={author.id} size={34} />
           </span>
         </Link>
         <div className="min-w-0 flex-1 leading-tight">
@@ -131,7 +131,7 @@ function Fighter({ d, id, won }: { d: GroupData; id: string; won: boolean }) {
     <div className={`flex w-24 flex-col items-center gap-1.5 ${won ? "" : "opacity-60"}`}>
       <span className={`rounded-full p-[3px] ${won ? "bg-gradient-to-tr from-gold to-ember" : "bg-line"}`}>
         <span className="block rounded-full bg-surface p-[2px]">
-          <Avatar name={d.people.get(id)?.display_name ?? "?"} id={id} size={56} />
+          <Avatar avatar={d.people.get(id)?.avatar} name={d.people.get(id)?.display_name ?? "?"} id={id} size={56} />
         </span>
       </span>
       <span className={`max-w-full truncate text-[15px] ${won ? "font-semibold text-white" : "text-fog"}`}>{first(d, id)}</span>
@@ -143,7 +143,7 @@ function Fighter({ d, id, won }: { d: GroupData; id: string; won: boolean }) {
 type Moment = Extract<FeedItem, { kind: "moment" }>;
 
 /** Acontecimento automático (entrou, abriu ginásio, começou...) publicado como post. */
-function MomentPost({ d, item, people, me }: { d: GroupData; item: Moment; people: Record<string, string>; me: { id: string; name: string } }) {
+function MomentPost({ d, item, people, me }: { d: GroupData; item: Moment; people: Record<string, string>; me: { id: string; name: string; avatar?: string | null } }) {
   const e = item.event;
   const data = (e.data ?? {}) as Record<string, string>;
   const actorId = data.user_id ?? e.actor_id ?? "";
@@ -160,7 +160,7 @@ function MomentPost({ d, item, people, me }: { d: GroupData; item: Moment; peopl
     <article className="border-b border-white/[0.06] pb-4 pt-1">
       <header className="flex items-center gap-3 px-4 py-2.5">
         <Link href={`/g/${d.group.id}/players/${actorId}`} className="shrink-0" aria-label={`Perfil de ${actor.name}`}>
-          <Avatar name={actor.name} id={actorId} size={38} />
+          <Avatar avatar={d.people.get(actorId)?.avatar} name={actor.name} id={actorId} size={38} />
         </Link>
         <p className="min-w-0 flex-1 truncate text-[15px] leading-tight text-fog">
           <Link href={`/g/${d.group.id}/players/${actorId}`} className="font-semibold text-white">{nameOf(d, actorId)}</Link> {action}
@@ -219,7 +219,7 @@ function MomentArt({ d, item, actorId }: { d: GroupData; item: Moment; actorId: 
   const ringed = (size: number) => (
     <span className="inline-flex rounded-full bg-gradient-to-tr from-gold via-ember to-[#e2457a] p-[4px]">
       <span className="flex rounded-full bg-ink p-[4px]">
-        <Avatar name={actorName} id={actorId} size={size} />
+        <Avatar avatar={d.people.get(actorId)?.avatar} name={actorName} id={actorId} size={size} />
       </span>
     </span>
   );
@@ -300,7 +300,7 @@ function EventLines({ d, events }: { d: GroupData; events: Extract<FeedItem, { k
         const who = d.people.get(whoId);
         return (
           <li key={e.id} className="flex items-center gap-3">
-            {who ? <Avatar name={who.display_name} id={whoId} size={28} /> : <span className="mx-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-mist/50" aria-hidden />}
+            {who ? <Avatar avatar={who.avatar} name={who.display_name} id={whoId} size={28} /> : <span className="mx-[11px] h-1.5 w-1.5 shrink-0 rounded-full bg-mist/50" aria-hidden />}
             <p className="min-w-0 flex-1 text-sm leading-snug text-fog">
               {describe(d, e, whoId === d.user.id)} <span className="whitespace-nowrap text-xs text-mist">{fmtRelative(e.created_at)}</span>
             </p>

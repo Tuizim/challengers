@@ -3,12 +3,12 @@ import { markAllRead } from "@/app/actions";
 import { AppHeader } from "@/components/app-header";
 import { Empty, PageHeader } from "@/components/ui";
 import { fmtRelative } from "@/lib/game";
-import { createClient, requireUser } from "@/lib/supabase/server";
+import { createClient, requireProfile } from "@/lib/supabase/server";
 
 export const metadata = { title: "Notificações" };
 
 export default async function NotificationsPage() {
-  await requireUser();
+  await requireProfile("/notifications");
   const supabase = await createClient();
   const { data } = await supabase.from("notifications").select("*").order("created_at", { ascending: false }).limit(100);
   const unread = (data ?? []).some((n) => !n.read_at);

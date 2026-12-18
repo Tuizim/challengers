@@ -36,7 +36,7 @@ export function SocialPost({
   comments: initialComments,
 }: {
   target: PostRef;
-  me: { id: string; name: string };
+  me: { id: string; name: string; avatar?: string | null };
   people: People;
   author: { id: string; name: string };
   media?: Media[];
@@ -202,7 +202,7 @@ export function SocialPost({
       ) : null}
 
       <form onSubmit={send} className="mt-2 flex items-center gap-2.5 px-4">
-        <Avatar name={me.name} id={me.id} size={28} />
+        <Avatar avatar={me.avatar} name={me.name} id={me.id} size={28} />
         <input
           ref={input}
           value={draft}

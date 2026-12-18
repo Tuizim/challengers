@@ -36,7 +36,7 @@ export default async function PlayerPage({ params }: PageProps<"/g/[groupId]/pla
   return (
     <>
       <section className="flex flex-col items-center pt-2 text-center">
-        <Avatar name={person.display_name} id={userId} size={76} ring={isChampion} />
+        <Avatar avatar={person.avatar} name={person.display_name} id={userId} size={76} ring={isChampion} />
         <h1 className="mt-3 text-2xl font-semibold tracking-tight text-white">{isMe ? "Você" : person.display_name}</h1>
         <p className="mt-1 text-[15px] text-fog">{summary}</p>
         {ownGym ? (
