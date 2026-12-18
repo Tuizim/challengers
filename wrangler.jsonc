@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "challengers",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // O "service" precisa ser igual ao "name" do Worker.
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "challengers" }],
+  "observability": { "enabled": true }
+}

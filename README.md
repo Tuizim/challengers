@@ -2,11 +2,10 @@
 
 Plataforma mobile-first de desafios entre amigos: cada participante é **Líder de Ginásio** de uma categoria exclusiva, cria desafios secretos e batalhas, avalia os desafiantes — e todos competem para ser o primeiro a conquistar todas as insígnias.
 
-Implementação do MVP descrito em `../PRD-Challengers.md`.
-
 ## Stack
 
 - **Next.js 16** (App Router, Server Components, Server Actions, `proxy.ts`) + **Tailwind CSS 4**
+- **Cloudflare Workers** via OpenNext
 - **Supabase**: Auth (e-mail/senha com confirmação), Postgres (RLS + funções RPC), Storage (comprovações)
 
 ## Rodando localmente
@@ -65,8 +64,38 @@ Após mudar o schema: `npm run db:types` para regenerar `src/lib/database.types.
 - **Ao surgir o campeão**, tentativas abertas são canceladas ("Competição encerrada").
 - **Avatares e emblemas** são emojis (personalização avançada está fora do MVP).
 
-## Deploy
+## Deploy (Cloudflare Workers + Supabase)
 
-1. Crie um projeto no Supabase e rode `npx supabase link` + `npx supabase db push`.
-2. Em Auth → URL Configuration, cadastre a URL do site e `https://SEU-DOMINIO/auth/callback`.
-3. Configure `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` na hospedagem (ex.: Vercel).
+O app roda em **Cloudflare Workers** (não Pages) pelo adaptador [OpenNext](https://opennext.js.org/cloudflare). Configuração em `wrangler.jsonc` e `open-next.config.ts`.
+
+### 1. Supabase
+
+1. Crie um projeto e aplique as migrations: `npx supabase login`, `npx supabase link` e `npx supabase db push`. Não rode `seed:demo` em produção.
+2. Em Authentication → Emails, configure um **SMTP próprio**: o envio padrão do Supabase é só para testes, e o cadastro depende do e-mail de confirmação.
+
+### 2. Cloudflare
+
+Em Workers & Pages, crie um **Worker** importando este repositório, com o nome `challengers` (o mesmo `name` de `wrangler.jsonc`; se mudar, ajuste também `services[0].service`).
+
+| Campo | Valor |
+| --- | --- |
+| Production branch | `main` |
+| Build command | `npx opennextjs-cloudflare build` |
+| Deploy command | `npx opennextjs-cloudflare deploy` |
+
+Em **variáveis de build** (Build variables, não as de runtime), cadastre antes do primeiro build:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+
+O Next grava esses valores no bundle durante o build: ao alterá-los, faça um novo build. Nunca cadastre a chave secreta do Supabase; o app não a usa.
+
+### 3. Ligar os dois
+
+Com a URL final em mãos, em Supabase → Authentication → URL Configuration, defina o Site URL como `https://SEU-DOMINIO` e adicione `https://SEU-DOMINIO/auth/callback**` aos Redirect URLs.
+
+### Testar no runtime da Cloudflare
+
+`npm run cf:preview` roda o Worker localmente. `npm run cf:deploy` publica da sua máquina, mas usa as variáveis de `.env.local`: confira se não apontam para o Supabase local.
+
+O suporte do OpenNext a `proxy.ts` ainda é experimental; ao atualizar `next` ou `@opennextjs/cloudflare`, valide antes com `cf:preview`.
